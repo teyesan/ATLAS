@@ -1,0 +1,85 @@
+
+{
+  "mains": [
+    {
+      "id": "vegan_burger",
+      "name": "Vegan Burger",
+      "category": "vegan",
+      "price": 5.99,
+      "combo_available": true,
+      "alternate_name": ["vegan burger", "plant based burger", "veggie burger"]
+    },
+    {
+      "id": "rice_bowl",
+      "name": "Gluten-Free Rice Bowl",
+      "category": "gluten-free",
+      "price": 6.49,
+      "combo_available": true,
+      "alternate_name": ["gluten free rice bowl", "rice bowl", "gluten free bowl"]
+    },
+    {
+      "id": "chicken_burger",
+      "name": "Chicken Burger",
+      "category": "regular",
+      "price": 5.49,
+      "combo_available": true,
+      "alternate_name": ["chicken burger", "chicken sandwich"]
+    },
+    {
+      "id": "beef_burger",
+      "name": "Beef Burger",
+      "category": "regular",
+      "price": 5.99,
+      "combo_available": true,
+      "alternate_name": ["beef burger", "hamburger"]
+    },
+    {
+      "id": "chicken_nuggets",
+      "name": "Chicken Nuggets",
+      "category": "regular",
+      "price": 4.99,
+      "combo_available": true,
+      "alternate_name": ["chicken nuggets", "nuggets", "nugget"]
+    }
+  ],
+  "sides": [
+    {
+      "id": "fries",
+      "name": "Fries",
+      "price": 1.99,
+      "alternate_name": ["fries", "chips", "french fries"]
+    }
+  ],
+  "drinks": [
+    {
+      "id": "cola",
+      "name": "Cola",
+      "price": 1.49,
+      "alternate_name": ["cola", "coke", "coca cola"]
+    },
+    {
+      "id": "lemonade",
+      "name": "Lemonade",
+      "price": 1.49,
+      "alternate_name": ["lemonade"]
+    },
+    {
+      "id": "orange_juice",
+      "name": "Orange Juice",
+      "price": 1.79,
+      "alternate_name": ["orange juice", "oj"]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "price": 0.99,
+      "alternate_name": ["water", "bottled water"]
+    }
+  ],
+  "combo": {
+    "main_required": true,
+    "side_required": true,
+    "drink_required": true,
+    "upgrade_price": 2.50
+  }
+}

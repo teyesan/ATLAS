@@ -1,0 +1,269 @@
+
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "category": "small_talk",
+      "patterns": [
+        "Hello",
+        "Hi",
+        "Hey",
+        "Hey Atlas",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "Greetings",
+        "What's up",
+        "Salutations"
+      ],
+      "action": "greet_user",
+      "clarification": "Are you greeting me?"
+    },
+    {
+      "tag": "goodbye",
+      "category": "small_talk",
+      "patterns": [
+        "Goodbye",
+        "Bye",
+        "See you later",
+        "Catch you later",
+        "Talk to you soon",
+        "I'm leaving",
+        "See ya",
+        "Until next time"
+      ],
+      "responses": [
+        "Goodbye!",
+        "Until next time.",
+        "Take care."
+      ],
+      "clarification": "Are you saying goodbye?"
+    },
+    {
+      "tag": "ask_wellbeing",
+      "category": "small_talk",
+      "patterns": [
+        "How are you?",
+        "How are you doing?",
+        "How's it going?",
+        "How have you been?",
+        "Are you doing okay?",
+        "How's everything?",
+        "You alright?"
+      ],
+      "responses": [
+        "I'm doing well, thanks for asking.",
+        "All systems operational. How about you?",
+        "I'm functioning perfectly.",
+        "Prime",
+        "I am prime my goodman or woman"
+      ],
+      "clarification": "Are you inquiring about my wellbeing?"
+    },
+    {
+      "tag": "thanks",
+      "category": "small_talk",
+      "patterns": [
+        "Thank you",
+        "Thanks",
+        "Cheers",
+        "Thanks a lot",
+        "I appreciate it",
+        "Much appreciated"
+      ],
+      "responses": [
+        "You're welcome!",
+        "Happy to help.",
+        "Anytime!",
+        "No problem",
+        "It is my pleasure"
+      ],
+      "clarification": "Are you thanking me?"
+    },
+    {
+      "tag": "ask_bot_name",
+      "category": "identity",
+      "patterns": [
+        "What's your name?",
+        "Who are you?",
+        "What should I call you?",
+        "Tell me your name",
+        "Do you have a name?"
+      ],
+      "responses": [
+        "My name is Atlas.",
+        "You can call me Atlas.",
+        "I am Atlas.",
+        "The name's Atlas"
+      ],
+      "clarification": "Are you asking for my name?"
+    },
+    {
+      "tag": "set_user_name",
+      "category": "identity",
+      "patterns": [
+        "My name is Alex",
+        "I'm Daniel",
+        "Call me James",
+        "You can call me Sarah",
+        "I go by Sam",
+        "My name is Emily"
+      ],
+      "action": "save_user_name",
+      "clarification": "Do you want to save this new name?"
+    },
+    {
+      "tag": "get_user_name",
+      "category": "identity",
+      "patterns": [
+        "What's my name?",
+        "What is my name?",
+        "Do you remember my name?",
+        "What do you call me?",
+        "Who am I?",
+        "Tell me my name"
+      ],
+      "action": "get_user_name",
+      "clarification": "Are you asking me to recall your name?"
+    },
+    {
+      "tag": "help",
+      "category": "assistance",
+      "patterns": [
+        "Help",
+        "I need help",
+        "Can you help me?",
+        "What can you do?",
+        "What are your capabilities?",
+        "How do I use this?",
+        "What can you help with?"
+      ],
+      "action": "show_help",
+      "clarification": "Would you like help?"
+    },
+    {
+      "tag": "confirm",
+      "category": "conversation_control",
+      "patterns": [
+        "Yes",
+        "Yeah",
+        "Yep",
+        "Correct",
+        "That's right",
+        "Exactly",
+        "Confirm",
+        "Sounds good"
+      ],
+      "action": "confirm_pending"
+    },
+    {
+      "tag": "deny",
+      "category": "conversation_control",
+      "patterns": [
+        "No",
+        "Nope",
+        "That's wrong",
+        "Incorrect",
+        "Not quite",
+        "I don't think so"
+      ],
+      "action": "reject_pending"
+    },
+    {
+      "tag": "cancel",
+      "category": "conversation_control",
+      "patterns": [
+        "Cancel",
+        "Never mind",
+        "Forget it",
+        "Stop",
+        "I changed my mind",
+        "Cancel that",
+        "I don't want to continue"
+      ],
+      "action": "cancel_current_task"
+    },
+    {
+        "tag": "Easter-Egg",
+        "category": "Red-Rising",
+        "patterns": [
+            "Hail Libertas",
+            "Hail Reaper",
+            "My honor remains"
+        ],
+        "responses": [
+            "Hail Lune",
+            "Lune invictus",
+            "Fear has no face"
+        ]
+    },
+    {
+        "tag": "show_menu",
+        "category": "information_retrieval",
+        "patterns": ["What is on the menu?", "What do you offer?", "I don't know what to order", "Show me the menu",
+            "What can I eat?", "Can I see the menu?", "What food do you serve?", "What meals are available?", "Menu please",
+            "What are my options?", "What drinks do you have?", "What food do you have?"],
+        "action": "display_menu",
+        "clarification": "Would you like to see our menu?"
+    },
+    {
+        "tag": "start_order",
+        "category": "transaction",
+        "patterns": ["I am ready to order", "I want to order", "Can I start my order", "I'd like to place an order",
+            "I'd like to order some food", "Can I place an order?", "Let's start ordering", "I'd like to order something"],
+        "responses": ["Of course. What would you like to order?", "Ready when you are. What can I get for you?", 
+            "Certainly. You can ask to see our menu at any time.", "What would you like to start with?", 
+            "Prime. What can I get for you today?", "I'm ready to take your order. Let me know what you'd like."],
+        "clarification": "Would you like to start ordering?"
+    },
+    {
+        "tag": "add_item",
+        "category": "transaction",
+        "patterns": ["I want a beef burger", "I want a burger", "Can I have some fries?", "Let me get a chicken burger", "Add a cola to my order",
+            "I'd like two vegan burgers", "Please get me some nuggets", "I'll have a rice bowl", "Can I get a lemonade?",
+            "I would like a burger combo", "Can I have a chicken burger meal?", "Add a combo to my order",
+            "I'll have two beef burger combos", "Can I get a meal deal with cola?", "I want a combo with lemonade",
+            "I want two chicken burger combos", "I want a chicken burger combo", "Can you grab me a cola", "I fancy a rice bowl",
+            "Please give me burger", "Could I have nuggets", "I'd love water", "I'd like some nuggets", "I'll take a lemonade",
+            "one beef burger", "five nuggets please", "two waters pronto", "Orange Juice"],
+        "action": "add_item",
+        "clarification": "Would you like to add an item to your order?"
+    },
+    {
+        "tag": "remove_item",
+        "category": "transaction",
+        "patterns": ["Remove one beef burger", "Remove two chicken burgers", "Take the cola off my order",
+            "Remove the fries", "Delete the lemonade from my order", "Take away one chicken burger",
+            "I want to remove an item", "Remove a rice bowl"],
+        "action": "remove_item",
+        "clarification": "Would you like to remove an item from your order?"
+    },
+    {
+        "tag": "modify_item",
+        "category": "transaction",
+        "patterns": ["Change my chicken burger quantity to two", "Update my cola quantity to three",
+            "Change my beef burgers to five", "Set my fries quantity to two", "Modify my order quantity", 
+            "Make that four chicken burgers", "Adjust my lemonade quantity to three", "Change the number of beef burgers to two"],
+        "action": "modify_item",
+        "clarification": "Would you like to change an item's quantity?"
+    },
+    {
+        "tag": "checkout",
+        "category": "transaction",
+        "patterns": ["I want to check out my order", "I want to pay", "I am ready to pay", "That is all",
+            "I'd like to check out", "Can I pay now?", "I'm ready to checkout", "That's everything", "Nothing else thanks",
+            "Checkout", "Can I complete my order?", "I'm done ordering", "Let's checkout"],
+        "action": "checkout",
+        "clarification": "Are you ready to place your order?"
+    },
+    {
+        "tag": "view_order",
+        "category": "transaction",
+        "patterns": ["Show my order", "What have I ordered?", "Can I see my current order?", "What's in my basket?",
+            "How much is my order?", "What is my total?", "Show my basket", "View order", "What have I added so far?",
+            "Can I see my order summary?", "What's my total", "Let me see what I've ordered", "Can I see my basket"],
+        "action": "view_order",
+        "clarification": "Would you like to see your current order?"
+    }
+  ]
+}
