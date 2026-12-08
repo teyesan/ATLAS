@@ -136,7 +136,8 @@
         "What can you do?",
         "What are your capabilities?",
         "How do I use this?",
-        "What can you help with?"
+        "What can you help with?",
+        "What can you do?"
       ],
       "action": "show_help",
       "clarification": "Would you like help?"
