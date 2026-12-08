@@ -1,11 +1,8 @@
 from preprocess import lemminize
 
-import json
 import re
 
-with open("food.json", "r", encoding="utf-8") as file:
-    menu = json.load(file)
-    
+#Map written numbers to integers
 numbers = {
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
     "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17,
@@ -23,6 +20,7 @@ def extract_food_item(message, menu):
     return None
 
 def extract_quantity(message, default=1):
+    #Reject negative and decimal quantities using regex before preprocessing
     if re.search(r"-\d+", message) or re.search(r"\d+\.\d+", message):
         return None
     
@@ -75,13 +73,16 @@ def normalize_entities(message, menu):
                 alias = lemminize(alias)
                 aliases.append((alias, replace))
                 
+    #Check for a match with longer alternative names first
     aliases.sort(key=lambda x: len(x[0]), reverse=True)
     
+    #Replace recognised items with generic tokens for intent matching
     for alias, replace in aliases:
         processed_message = re.sub(rf"\b{re.escape(alias)}\b", replace, processed_message)    
         
     return processed_message 
 
+#Generalize quantity across different training patterns
 def normalize_quantities(message):
     processed_message = message.split()
     
@@ -97,16 +98,16 @@ def normalize_message(message, menu):
     
     return normalizedMessage
 
+#Use a set of distinct item IDs to detect multiple-item requests
 def extract_all_items(message, menu):
     processed_message = lemminize(message)
     matched_items = set()
     
     for course in ["mains", "sides", "drinks"]:
-            for dish in menu[course]:
-                for word in dish["alternate_name"]:
-                    word = lemminize(word)
-                    if f" {word} " in f" {processed_message} ":
-                        if word not in matched_items:
-                            matched_items.add(dish["id"])
+        for dish in menu[course]:
+            for word in dish["alternate_name"]:
+                word = lemminize(word)
+                if f" {word} " in f" {processed_message} ":
+                    matched_items.add(dish["id"])
                             
     return matched_items

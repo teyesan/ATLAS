@@ -1,23 +1,18 @@
 import nltk
-nltk.download("punkt_tab")
-nltk.download("wordnet")
-from nltk.corpus import stopwords
-from nltk.stem.snowball import SnowballStemmer
+nltk.download("punkt_tab", quiet=True)
+nltk.download("wordnet", quiet=True)
 from nltk.tokenize import word_tokenize
 from nltk.stem.wordnet import WordNetLemmatizer
 
 lemmatizer = WordNetLemmatizer()
 
-import datetime as dt
-import random
-import re, collections 
 import string
 
-message = "Customers are ordering burgers!"
 
 def lemminize(text):
     tokens = tokenize(text)
     
+    #Reduce words to their base forms
     lemmatized_tokens = [lemmatizer.lemmatize(word) for word in tokens]
     
     processed_text = " ".join(lemmatized_tokens)
@@ -26,6 +21,8 @@ def lemminize(text):
 
 def tokenize(text):
     text = text.lower()
+    
+    #Replacing punctuation with spaces to preserve word boundaries
     cleaned = text.translate(
         str.maketrans(
             string.punctuation,
@@ -33,5 +30,6 @@ def tokenize(text):
         )
     )
     
+    #Splitting cleaned text into individual tokens
     text_tokens = word_tokenize(cleaned)
     return text_tokens

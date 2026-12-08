@@ -1,4 +1,3 @@
-import pandas as pd
 import json
 from qa import find_answer
 from intent_matcher import match_intent
@@ -6,21 +5,13 @@ import entity_extractor
 import random
 import actions
 
-df = pd.read_csv('QA_Dataset/COMP3074-CW1-Dataset.csv')
-
-# print(df.to_string())
-
-with open("food.json", "r", encoding="utf-8") as file:
+with open("food.json") as file:
     menu = json.load(file)
     
-with open("intents.json", "r", encoding="utf-8") as file:
+with open("intents.json") as file:
     intents = json.load(file)
-       
-# print(intents)
 
-# message = input("YOU: ")
-
-#Initialize Variables
+# Initialise dialogue states and session data
 user_name = None
 awaiting_name = True
 
@@ -32,7 +23,6 @@ high_threshold = 0.75
 low_threshold = 0.45
 
 pending_intent = None
-confidence = None
 
 pending_qa = None
 qa_high_threshold = 0.80
@@ -49,25 +39,26 @@ print("Type 'help' to discover my capabilities.")
 print()
 print("ATLAS: What is your name?")
 
-
-#TODO: Prioritze show menu intent
-
 while True:
     message = input("USER: ")
     normalized_message = message.lower().strip()
     intent_confirmed = False
     
     intent_tag, best_score = match_intent(message)
+    
     if best_score >= high_threshold :
         confidence = "high"
     elif best_score < low_threshold :
         confidence = "low"
     else:
         confidence = "med"
-    print(f"DEBUG: {intent_tag} | {best_score:.3f} | {confidence}")
     
     if normalized_message == 'exit':
         break
+    # Prioritise help without resetting active dialogue states
+    elif intent_tag == "help" and confidence == "high":
+        print(actions.show_help())
+        continue
     #Save name
     elif awaiting_name and intent_tag != "greeting":
         new_name, awaiting_name = actions.save_user_name(message, awaiting_name)
@@ -77,19 +68,19 @@ while True:
         else:
             print("ATLAS: Please enter a valid name")
         continue
-    #Confirm decision
+    #Handle checkout confirmation and cancellation
     elif awaiting_confirmation:
         if intent_tag == "confirm" and confidence == "high":
             awaiting_confirmation = False
             print("ATLAS: Your order has been confirmed. Thank you!")
             orders.clear()
-        elif intent_tag == "deny" and confidence == "high":
+        elif (intent_tag == "deny" or intent_tag == "cancel")  and confidence == "high":
             print("ATLAS: No problem! What would you like to change about your order")
             awaiting_confirmation = False
         else:
-            print("ATLAS: Please confirm whether you would like to place your order by saying yes or no.")
+            print("ATLAS: Please confirm whether you would like to place your order by saying yes, no or cancel.")
         continue
-    #If ordering combo finish it
+    #Complete current combo using the user's drink selection
     elif pending_combo:
         matched_items = entity_extractor.extract_all_items(message, menu)
         drink_id = entity_extractor.extract_drink(message, menu)
@@ -110,8 +101,6 @@ while True:
         if intent_tag == "confirm" and confidence == "high":
             intent_tag = pending_intent["intent_tag"]
             message = pending_intent["message"]
-            print(f"DEBUG: Recovered intent: {intent_tag}")
-            print(f"DEBUG: Recovered message: {message}")
             pending_intent = None
             intent_confirmed = True
         elif (intent_tag == "deny" or intent_tag == "cancel") and confidence == "high":
@@ -119,14 +108,12 @@ while True:
             pending_intent = None
             continue
         else:
-            print("ATLAS: Please answer yes or no")
+            print("ATLAS: Please answer yes, no or cancel")
             continue
     elif pending_qa:
         if intent_tag == "confirm" and confidence == "high":
             question = pending_qa["question"]
             answer = pending_qa["answer"]
-            print(f"DEBUG: Recovered question: {question}")
-            print(f"DEBUG: Recovered answer: {answer}")
             pending_qa = None
             print(f"ATLAS: {answer}")
             continue
@@ -135,8 +122,9 @@ while True:
             pending_qa = None
             continue
         else:
-            print("ATLAS: Please answer yes or no")
+            print("ATLAS: Please answer yes, no or cancel")
             continue
+    #Resolving ambiguity between intent matching and QA
     elif pending_clarification:
         if normalized_message == "1":
             message = pending_clarification["message"]
@@ -171,7 +159,6 @@ while True:
         matched_intent = intent_lookup[intent_tag]
         if "action" in matched_intent:
             action = matched_intent["action"]
-            print(action)
             if action == "show_help":
                 print(actions.show_help())
             elif action == "confirm_pending":
@@ -224,7 +211,7 @@ while True:
                         continue
                             
                     if amount is None or amount <= 0 or amount > actions.MAX_QUANTITY:
-                        print(f"ATLAS: Please enter an amount with 1-{actions.MAX_QUANTITY} ")
+                        print(f"ATLAS: Please enter an amount within 1-{actions.MAX_QUANTITY} ")
                         continue
                             
                     if drink_id is None:
@@ -232,7 +219,7 @@ while True:
                             "item_id": item_id,
                             "quantity": amount
                         }
-                        print("ATLAS: What drink do you want with this combo")
+                        print("ATLAS: What drink do you want with this combo?")
                     else:
                         print(actions.add_combo(item_id, drink_id, amount, menu, orders))
                     continue
@@ -249,7 +236,7 @@ while True:
         elif "responses" in matched_intent:
             response = random.choice(matched_intent["responses"])
             print("ATLAS: ", response)
-    # Search QA dataset
+    #Search QA dataset when confidence in intent is not high
     else:
         # Return answer or fallback
         matched_question, answer, qa_score = find_answer(message)
@@ -281,4 +268,4 @@ while True:
             }
             print(f"ATLAS: Did you mean '{matched_question}'? Please say yes, no or cancel.")
         else:
-            print("ATLAS: Please repeat")
+            print("ATLAS: Unable to understand request. Please rephrase. Type 'help' to see manual")
